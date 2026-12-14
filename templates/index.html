@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather Dashboard</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">⛅</span>
+      <h1>Weather Dashboard</h1>
+    </div>
+    <div class="search" id="search">
+      <input
+        id="city-search"
+        type="text"
+        placeholder="Search for a city…"
+        autocomplete="off"
+        spellcheck="false"
+        role="combobox"
+        aria-label="Search for a city"
+        aria-expanded="false"
+        aria-controls="search-results"
+        aria-autocomplete="list"
+      >
+      <ul id="search-results" class="search-results" role="listbox" hidden></ul>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="map-wrap">
+      <div id="map"></div>
+
+      <div class="radar-panel card">
+        <div class="radar-row">
+          <button id="play-btn" type="button" class="play-btn" aria-label="Play radar animation" disabled>▶</button>
+          <input id="frame-slider" type="range" min="0" max="0" value="0" step="1" aria-label="Radar frame" disabled>
+          <label class="toggle" title="Blur radar imagery for smoother edges">
+            <input id="smooth-toggle" type="checkbox" checked>
+            <span>Smooth</span>
+          </label>
+          <label class="toggle" title="Show snow with distinct colors">
+            <input id="snow-toggle" type="checkbox">
+            <span>Snow</span>
+          </label>
+        </div>
+        <div class="radar-meta">
+          <span id="frame-time" class="frame-time">Loading radar…</span>
+          <span class="note">Past 2 h · nowcast unavailable on free tier</span>
+        </div>
+        <div id="radar-error" class="error-banner" role="alert" hidden></div>
+      </div>
+    </section>
+
+    <aside class="panel card" id="panel" aria-live="polite">
+      <div class="place">
+        <h2 id="place-name">Loading…</h2>
+        <p id="place-region" class="muted"></p>
+      </div>
+
+      <div class="now">
+        <span id="condition-icon" class="condition-icon" aria-hidden="true">🌡️</span>
+        <div>
+          <div id="temp-value" class="temp">–</div>
+          <div id="condition-text" class="condition">–</div>
+        </div>
+      </div>
+
+      <div id="weather-error" class="error-banner" role="alert" hidden></div>
+
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="stat-label">Feels like</div>
+          <div class="stat-value" id="stat-feels">–</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Humidity</div>
+          <div class="stat-value" id="stat-humidity">–</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Dew point</div>
+          <div class="stat-value" id="stat-dew">–</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Precipitation</div>
+          <div class="stat-value" id="stat-precip">–</div>
+          <div class="stat-sub" id="stat-precip-sub"></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Wind</div>
+          <div class="stat-value">
+            <span id="stat-wind">–</span>
+            <span id="wind-arrow" class="wind-arrow" aria-hidden="true">↑</span>
+          </div>
+          <div class="stat-sub" id="stat-wind-sub"></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Pressure</div>
+          <div class="stat-value" id="stat-pressure">–</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Cloud cover</div>
+          <div class="stat-value" id="stat-cloud">–</div>
+        </div>
+      </div>
+
+      <p id="updated" class="updated muted"></p>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <span>Radar © <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a></span>
+    <span>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0)</span>
+    <span>Map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</span>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
